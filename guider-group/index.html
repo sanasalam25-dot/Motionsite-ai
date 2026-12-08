@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guider Group, LLC — Chicago Architect</title>
-<meta name="claude:search" content="A redesigned one-page website mock-up for a Chicago architecture firm offering single-family, multifamily, restaurant and commercial design. Black and gold styling with a 3D gold wireframe city that rises in the hero, tilting service cards with isometric building drawings, an owner bio, a projects gallery and a contact form. Architect website, studio landing page, 3D WebGL hero.">
+<meta name="claude:search" content="A redesigned one-page website mock-up for a Chicago architecture firm offering single-family, multifamily, restaurant and commercial design. Black and gold styling with a 3D gold building that rotates while it is constructed from foundation to roof in the hero, tilting service cards with isometric building drawings, an owner bio, a projects gallery and a contact form. Architect website, studio landing page, 3D WebGL hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -68,6 +68,11 @@ header.solid{background:rgba(10,9,7,.86);backdrop-filter:blur(12px);border-color
 .scrollcue{position:absolute;right:max(5vw,16px);bottom:40px;z-index:2;font-size:13px;color:var(--mute);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
 .scrollcue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--g2),transparent);animation:drip 2.2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.build{position:absolute;z-index:3;right:max(5vw,16px);bottom:150px;width:250px;padding:14px 16px;border:1px solid var(--line);background:rgba(10,9,7,.55);backdrop-filter:blur(8px)}
+.build small{display:block;font-size:13px;color:var(--mute)}
+.build span{display:block;font:400 18px Marcellus,serif;color:var(--g3);margin:2px 0 10px}
+.build i{display:block;height:2px;background:rgba(214,178,94,.2)}.build b{display:block;height:100%;width:0;background:var(--gold)}
+@media(max-width:900px){.build{top:84px;bottom:auto;width:200px;padding:10px 12px}.build span{font-size:15px;margin-bottom:8px}.scrollcue{display:none}}
 .fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(214,178,94,.18),transparent 60%)}
 
 /* fact strip */
@@ -196,6 +201,7 @@ footer .logo{display:block;width:min(560px,100%);height:auto;margin:0 auto 32px;
    <a class="btn ghost" href="#contact">Get In Touch</a>
   </div>
  </div>
+ <div class="build" aria-hidden="true"><small>Now building</small><span id="stg">Site survey &amp; layout</span><i><b id="bar"></b></i></div>
  <div class="scrollcue">Scroll</div>
 </section>
 
@@ -394,7 +400,7 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
  if(!n||!/^\S+@\S+\.\S+$/.test(em)){m.textContent='Please add your name and a valid email.';return}
  m.textContent='Thanks, '+n+'. This mock-up doesn’t send messages yet — for now, call (773) 679-0600.';});
 
-/* ---------- 3D hero: a gold wireframe city block rising ---------- */
+/* ---------- 3D hero: a rotating building constructed from site to completion ---------- */
 const cv=document.getElementById('scene');
 if(window.THREE){
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -419,10 +425,69 @@ if(window.THREE){
   const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.add(new THREE.LineSegments(wg,winM));
   g.scale.y=RM?1:.001;city.add(g);blds.push({g,delay});
  }
- addB(0,0,4,4,22,0);addB(0,0,2.4,2.4,27,.35);
- for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){if(!i&&!j)continue;if(rnd()<.28)continue;
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){if(Math.abs(i)<=1&&Math.abs(j)<=1)continue;if(rnd()<.28)continue;
   const dist=Math.hypot(i,j),h=Math.max(1.5,(14-dist*2.2)*(.4+rnd()*.9));
   addB(i*6+(rnd()-.5),j*6+(rnd()-.5),2.4+rnd()*2,2.4+rnd()*2,h,.15+dist*.12+rnd()*.2)}
+
+ /* ---- the hero building: constructed stage by stage, rotating ---- */
+ const F=10,FH=1.6,W=9,B=.8,site=new THREE.Group();scene.add(site);
+ const slabM=new THREE.MeshStandardMaterial({color:0x2a2316,metalness:.5,roughness:.55});
+ const colM=new THREE.MeshStandardMaterial({color:0xb08a3e,metalness:.85,roughness:.3});
+ const glassM=new THREE.MeshStandardMaterial({color:0xd6b25e,metalness:.9,roughness:.12,transparent:true,opacity:.24,emissive:0xf6e3a6,emissiveIntensity:.05,side:THREE.DoubleSide,depthWrite:false});
+ const mk=(geo,mat,edge)=>{const g=new THREE.Group();g.add(new THREE.Mesh(geo,mat));if(edge)g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),edge));return g};
+ const lines=(pts,m)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));return new THREE.LineSegments(g,m)};
+ /* site plot with survey lines */
+ const P2=W/2+1.5,plot=lines([-P2,.02,-P2,P2,.02,-P2, P2,.02,-P2,P2,.02,P2, P2,.02,P2,-P2,.02,P2, -P2,.02,P2,-P2,.02,-P2, -P2-2,.02,0,P2+2,.02,0, 0,.02,-P2-2,0,.02,P2+2],lineM);site.add(plot);
+ const fdn=mk(new THREE.BoxGeometry(W+1,B,W+1).translate(0,B/2,0),slabM,lineM);site.add(fdn);
+ const colGeo=new THREE.BoxGeometry(.28,FH,.28).translate(0,FH/2,0),xs=[-4.2,-1.4,1.4,4.2];
+ const mul=[],gh=FH-.22,hw=W/2+.06;
+ for(let k=-3;k<=3;k++){const u=k*1.5;mul.push(u,0,hw,u,gh,hw, u,0,-hw,u,gh,-hw, hw,0,u,hw,gh,u, -hw,0,u,-hw,gh,u)}
+ const floors=[];
+ for(let f=0;f<F;f++){
+  const y=B+f*FH,cols=new THREE.Group();cols.position.y=y;
+  xs.forEach(x=>xs.forEach(z=>{const m=new THREE.Mesh(colGeo,colM);m.position.set(x,0,z);cols.add(m)}));
+  const slab=mk(new THREE.BoxGeometry(W,.22,W),slabM,lineM);slab.position.y=y+FH-.11;
+  const glass=mk(new THREE.BoxGeometry(W+.1,gh,W+.1).translate(0,gh/2,0),glassM,lineM);glass.add(lines(mul,winM));glass.position.y=y;
+  site.add(cols,slab,glass);floors.push({cols,slab,glass});
+ }
+ const top=B+F*FH,roof=mk(new THREE.BoxGeometry(W*.7,1.2,W*.7).translate(0,.6,0),slabM,lineM);roof.position.y=top;
+ const spire=mk(new THREE.CylinderGeometry(.08,.28,5,8).translate(0,2.5,0),colM,null);spire.position.y=top+1.2;site.add(roof,spire);
+ /* tower crane */
+ const crM=new THREE.MeshStandardMaterial({color:0xd6b25e,metalness:.7,roughness:.35,transparent:true});
+ const crL=new THREE.LineBasicMaterial({color:0xf6e3a6,transparent:true});
+ const crane=new THREE.Group();crane.position.set(W/2+2.2,0,-W/2-2.2);site.add(crane);
+ const mast=mk(new THREE.BoxGeometry(.6,1,.6).translate(0,.5,0),crM,crL);crane.add(mast);
+ const jib=new THREE.Group();crane.add(jib);
+ jib.add(mk(new THREE.BoxGeometry(14,.35,.35).translate(5,0,0),crM,crL));
+ const cw=mk(new THREE.BoxGeometry(1.3,.9,.9),crM,crL);cw.position.x=-2.2;jib.add(cw);
+ const cab=mk(new THREE.BoxGeometry(.9,.8,.9),crM,crL);cab.position.set(.6,-.6,0);jib.add(cab);
+ const cable=new THREE.Mesh(new THREE.BoxGeometry(.05,1,.05).translate(0,-.5,0),crM);jib.add(cable);
+ const load=mk(new THREE.BoxGeometry(2.6,.22,.22),colM,crL);jib.add(load);
+ /* welding spark at the working level */
+ const weld=new THREE.PointLight(0xffd27a,0,14);site.add(weld);
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0],3));
+ const spark=new THREE.Points(sg,new THREE.PointsMaterial({color:0xfff1c4,size:.9,transparent:true}));site.add(spark);
+ const stages=[[0,'Site survey & layout'],[1.5,'Foundation pour'],[3,'Structural frame'],[9,'Facade & glazing'],[13,'Roof & crown'],[14.5,'Complete — handed over']];
+ const stg=document.getElementById('stg'),bar=document.getElementById('bar');let lastS='';
+ const show=(o,v,ax='y')=>{v=Math.max(.001,v);o.visible=v>.002;if(ax==='y')o.scale.y=v;else{o.scale.x=v;o.scale.z=v}};
+ function build(tt,t){
+  const e=x=>ease(x);
+  show(plot,e(tt/1.2),'xz');show(fdn,e((tt-1.5)/1.3));
+  floors.forEach((f,i)=>{const s=3+i*.6;show(f.cols,e((tt-s)/.5));show(f.slab,e((tt-s-.4)/.4),'xz');show(f.glass,e((tt-9-i*.35)/.55))});
+  show(roof,e((tt-13)/.8));show(spire,e((tt-13.6)/.8));
+  const lvl=Math.min(Math.max((tt-3)/.6,0),F),workY=B+lvl*FH+.4,mh=Math.max(7,B+Math.min(lvl+1,F)*FH+5);
+  mast.scale.y=mh;jib.position.y=mh;jib.rotation.y=-2.36+Math.sin(t*.6)*.45;
+  const d=6.5+Math.sin(t*.9)*1.6,len=Math.max(.5,mh-workY-1.2);cable.position.x=d;cable.scale.y=len;load.position.set(d,-len,0);
+  const fade=1-ease((tt-14.5)/1);crM.opacity=crL.opacity=fade;crane.visible=fade>.01;
+  const welding=tt>3&&tt<13;const fl=welding?Math.random():0;weld.intensity=fl*2.2;
+  const wy=tt<9?workY-.3:B+Math.min((tt-9)/.35,F-1)*FH+.8;weld.position.set(W/2,wy,W/2);spark.position.copy(weld.position);spark.material.opacity=fl;spark.visible=welding;
+  glassM.emissiveIntensity=.05+.35*ease((tt-14.5)/1);
+ }
+ function label(tt,rew){
+  let s=rew?'Next project…':stages.filter(x=>tt>=x[0]).pop()[1];
+  if(s!==lastS){stg.textContent=s;lastS=s}
+  bar.style.width=(Math.min(tt/15.5,1)*100).toFixed(1)+'%';
+ }
  /* floating gold dust */
  const dp=[];for(let i=0;i<500;i++)dp.push((rnd()-.5)*90,rnd()*40,(rnd()-.5)*90);
  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
@@ -431,19 +496,22 @@ if(window.THREE){
  let mx=0,my=0,tx=0,ty=0,vis=true,t0=performance.now();
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  if(w>900)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.clearViewOffset();};
+  if(w>900)cam.setViewOffset(w,h,-w*.27,0,w,h);else cam.clearViewOffset();};
  const ro=new ResizeObserver(size);ro.observe(cv);size();
  new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(cv);
- const ease=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),3);
+ function ease(t){return 1-Math.pow(1-Math.min(Math.max(t,0),1),3)}
+ const CYC=21;
  function frame(now){
   requestAnimationFrame(frame);if(!vis)return;
-  const t=(now-t0)/1000;
+  const t=(now-t0)/1000,ct=t%CYC,rew=!RM&&ct>=19,tt=RM?15.5:rew?15.5*(1-(ct-19)/2):ct;
   blds.forEach(b=>{if(!RM)b.g.scale.y=Math.max(.001,ease((t-b.delay)/1.6))});
+  build(tt,RM?0:t);label(tt,rew);
+  site.rotation.y=RM?.6:t*.18;
   tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
   const sp=Math.min(scrollY/innerHeight,1.2);
-  const a=(RM?0:t*.06)+sp*1.2+tx*.5;
-  cam.position.set(Math.sin(a)*46,26+ty*-6-sp*6,Math.cos(a)*46);
-  cam.lookAt(0,8,0);
+  const a=(RM?0:t*.03)+sp*1.2+tx*.5;
+  cam.position.set(Math.sin(a)*44,24+ty*-6-sp*6,Math.cos(a)*44);
+  cam.lookAt(0,9,0);
   if(!RM)dust.rotation.y=t*.02;
   R.render(scene,cam);
  }
