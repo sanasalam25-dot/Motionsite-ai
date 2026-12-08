@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guider Group, LLC — Chicago Architect</title>
+<meta name="claude:search" content="A redesigned one-page website mock-up for a Chicago architecture firm offering single-family, multifamily, restaurant and commercial design. Black and gold styling with a 3D gold wireframe city that rises in the hero, tilting service cards with isometric building drawings, an owner bio, a projects gallery and a contact form. Architect website, studio landing page, 3D WebGL hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, crafted, local — an architect's studio, not a template
+   IDEA: the drafting table — gold linework on black that rises into built form
+   PICTURE: a 3D gold wireframe Chicago block assembling itself; isometric line drawings per service
+   COLOUR and TYPE: the logo's black and gold leads in both themes; Marcellus (classical capitals) + Jost
+   LAYOUT: full-bleed 3D hero, fact strip, tilt-card services, owner story, gallery, contact band, footer */
+:root{color-scheme:dark;--bg:#0a0907;--bg2:#12100c;--panel:#17140f;--ink:#f4efe4;--mute:#b9b0a0;--line:rgba(214,178,94,.22);
+--g1:#8a6a2a;--g2:#d6b25e;--g3:#f6e3a6;--gold:linear-gradient(115deg,#8a6a2a 0%,#d6b25e 35%,#f6e3a6 50%,#c99a3e 70%,#8a6a2a 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);position:relative}
+.gold{background:var(--gold);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.kick{color:var(--g2);font-size:15px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:34px;height:1px;background:var(--g2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:2px;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--g2);transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn.solid{background:var(--gold);background-size:200% 100%;color:#14100a;border-color:transparent}
+.btn.solid:hover{box-shadow:0 10px 40px -8px rgba(214,178,94,.6);transform:translateY(-2px)}
+.btn.ghost{color:var(--g3);background:rgba(10,9,7,.4);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(214,178,94,.12)}
+:focus-visible{outline:2px solid var(--g3);outline-offset:3px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,9,7,.86);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{height:42px;width:auto;border-radius:2px}
+.brand b{font:400 20px Marcellus,serif;letter-spacing:.02em}
+.brand small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 10px;text-decoration:none;font-size:15px;color:var(--mute);position:relative}
+.links a:hover{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:1px;background:var(--g2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:2px;cursor:pointer}
+@media(max-width:1120px){.links{display:none}.menu{display:block}.nav .btn{display:none}
+ .links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#0a0907f2;padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}
+ .links.open a{font-size:18px;padding:12px 0}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,16px) clamp(48px,8vh,96px);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.92) 0%,rgba(10,9,7,.55) 45%,rgba(10,9,7,0) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 30%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(42px,6.6vw,92px);max-width:13ch;margin-bottom:22px}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#e5dccb;max-width:52ch}
+.hero .sub{font:400 clamp(18px,2vw,22px) Marcellus,serif;color:var(--g3);margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.scrollcue{position:absolute;right:max(5vw,16px);bottom:40px;z-index:2;font-size:13px;color:var(--mute);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scrollcue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--g2),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(214,178,94,.18),transparent 60%)}
+
+/* fact strip */
+.strip{border-block:1px solid var(--line);background:var(--bg2)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px;margin:0 auto}
+.facts div{padding:28px 24px;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border:0}
+.facts b{display:block;font:400 clamp(26px,3vw,38px) Marcellus,serif;margin-bottom:4px}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:800px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border:0}.facts div{border-top:1px solid var(--line)}}
+
+/* services */
+.svhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:56px}
+.svhead p{color:var(--mute);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;perspective:1200px}
+.card{position:relative;background:linear-gradient(160deg,#1c1812,#100e0a);border:1px solid var(--line);padding:22px 22px 26px;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s,box-shadow .3s;text-decoration:none;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(214,178,94,.6);box-shadow:0 30px 60px -30px rgba(214,178,94,.35)}
+.card svg{width:100%;height:auto;aspect-ratio:1/0.82;transform:translateZ(40px);margin-bottom:16px}
+.card h3{transform:translateZ(30px);margin-bottom:10px}
+.card p{transform:translateZ(20px);color:var(--mute);font-size:15px;margin-bottom:18px}
+.card .more{margin-top:auto;color:var(--g2);font-size:15px;font-weight:500;transform:translateZ(24px)}
+.card .num{position:absolute;top:16px;right:18px;font:400 14px Marcellus,serif;color:var(--g1)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.svhead{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* right building */
+.right{background:var(--bg2);overflow:hidden}
+.right .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.blue{position:relative;aspect-ratio:1/1;border:1px solid var(--line);background:
+ linear-gradient(rgba(214,178,94,.07) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgba(214,178,94,.07) 1px,transparent 1px) 0 0/28px 28px,#0d0b08}
+.blue svg{position:absolute;inset:6%;width:88%;height:88%}
+.draw path,.draw line,.draw polyline,.draw polygon,.draw rect,.draw circle{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
+.draw.on path,.draw.on line,.draw.on polyline,.draw.on polygon,.draw.on rect,.draw.on circle{stroke-dashoffset:0}
+.ticks{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:12px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border:1px solid var(--g2);transform:rotate(45deg);background:linear-gradient(135deg,rgba(214,178,94,.5),transparent)}
+@media(max-width:860px){.right .wrap{grid-template-columns:1fr}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.frame{position:relative;perspective:1000px}
+.frame .ph{position:relative;transform:rotateY(-8deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .4s ease-out}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;filter:saturate(.92) contrast(1.04)}
+.frame .ph::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--g2);transform:translateZ(-60px)}
+.frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,7,.85))}
+.frame figcaption{position:absolute;left:22px;bottom:18px;z-index:2;transform:translateZ(40px);font-size:15px;color:#efe6d4}
+.frame figcaption b{display:block;font:400 22px Marcellus,serif;color:var(--g3)}
+.about p{font-size:17px;color:#ddd4c3}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.frame{max-width:440px}}
+
+/* projects */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(150px,18vw,230px);gap:16px;margin-top:48px}
+.tile{position:relative;overflow:hidden;border:1px solid var(--line);background:#0e0c09;cursor:default}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover svg{transform:scale(1.06)}
+.tile span{position:absolute;left:16px;bottom:14px;z-index:2;font:400 18px Marcellus,serif}
+.tile span small{display:block;font:400 13px Jost,sans-serif;color:var(--g2)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,9,7,.85),transparent 55%)}
+.t1{grid-column:span 3;grid-row:span 2}.t2{grid-column:span 3}.t3{grid-column:span 3}.t4{grid-column:span 2}.t5{grid-column:span 2}.t6{grid-column:span 2}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal>*{grid-column:span 1!important;grid-row:span 1!important}.t1{grid-column:span 2!important}}
+
+/* blog */
+.blog{background:var(--bg2)}
+.blog .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.blog p{color:var(--mute);margin:12px 0 0}
+
+/* contact */
+.contact{overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.phone{display:block;font:400 clamp(36px,5vw,64px) Marcellus,serif;text-decoration:none;margin:20px 0 8px}
+.phone:hover{color:var(--g3)}
+form{display:grid;gap:14px;background:linear-gradient(160deg,#1a160f,#0f0d0a);border:1px solid var(--line);padding:clamp(20px,3vw,36px)}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{font:16px Jost,sans-serif;color:var(--ink);background:#0a0907;border:1px solid #3a3125;border-radius:2px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--g2);outline:none;box-shadow:0 0 0 3px rgba(214,178,94,.18)}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#msg{font-size:15px;color:var(--g3);min-height:1.4em;margin:0}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:48px max(5vw,16px) 32px}
+footer .logo{display:block;width:min(560px,100%);height:auto;margin:0 auto 32px;opacity:.95}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;list-style:none;padding:0;margin:0 0 24px}
+.fnav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0;display:block}
+.fnav a:hover{color:var(--g3)}
+.copy{text-align:center;color:#7d7466;font-size:13px}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#home"><img src="assets/logo-mark.jpg" alt="Guider Group monogram"><span><b>Guider Group</b><small>Architects · Chicago, IL</small></span></a>
+  <ul class="links" id="links">
+   <li><a href="#home">Home</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#single-family">Single-Family</a></li>
+   <li><a href="#multifamily">Multifamily</a></li>
+   <li><a href="#restaurant">Restaurant</a></li>
+   <li><a href="#commercial">Commercial</a></li>
+   <li><a href="#projects">Projects</a></li>
+   <li><a href="#blog">Blog</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn solid" href="tel:7736790600">(773) 679-0600</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="fallback"></div>
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <p class="sub">Hire a local architect you can trust in Chicago, IL</p>
+  <h1>Building a Better City, <span class="gold">One Project at a Time</span></h1>
+  <p class="lead">Are you looking to build a single-family home? Or perhaps you're hoping to invest in a multifamily dwelling. Do you need help designing your own restaurant? All of these ventures are different, but they have one thing in common — you need a residential or commercial architect. Guider Group, LLC is ready and able to take on any project you have in mind. Let's build something great.</p>
+  <div class="cta">
+   <a class="btn solid" href="tel:7736790600">Call 773-679-0600</a>
+   <a class="btn ghost" href="#contact">Get In Touch</a>
+  </div>
+ </div>
+ <div class="scrollcue">Scroll</div>
+</section>
+
+<div class="strip">
+ <div class="facts">
+  <div><b class="gold">10+ years</b><span>Serving the Chicago, IL area</span></div>
+  <div><b class="gold">4 disciplines</b><span>Homes, multifamily, restaurants, commercial</span></div>
+  <div><b class="gold">Start to finish</b><span>Involved in every aspect of every project</span></div>
+  <div><b class="gold">Local</b><span>Your architect in Chicago, IL</span></div>
+ </div>
+</div>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="svhead reveal">
+   <div><div class="kick">Architectural services</div><h2>Choose from a wide selection of architectural services</h2></div>
+   <p>In order to serve our clients to the best of our ability, the team at Guider Group offers a variety of comprehensive services. We're involved in every aspect of every project, from start to finish. Along the way, we'll work hard to save you time and money.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band right" id="business">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="kick">Residential &amp; commercial</div>
+   <h2>The Right Building for <span class="gold">Your Business</span></h2>
+   <ul class="ticks">
+    <li>We're proud to serve as both a residential architecture firm and as a commercial architect.</li>
+    <li>From small homes to large commercial projects, one team designs and builds it.</li>
+    <li>We work hard to save you time and money along the way.</li>
+   </ul>
+   <a class="btn solid" href="#contact">Contact us for a consultation</a>
+  </div>
+  <div class="blue reveal" aria-hidden="true"><svg class="draw" id="plan" viewBox="0 0 400 400"></svg></div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <figure class="frame reveal" id="frame" style="margin:0">
+   <div class="ph"><img src="assets/owner.jpg" alt="Guider Group's company owner" width="800" height="800">
+   <figcaption><b>Company owner</b>Restaurant architect by background</figcaption></div>
+  </figure>
+  <div class="reveal">
+   <div class="kick">About Guider Group</div>
+   <h2>We bring experience and hard work to <span class="gold">the drawing table</span></h2>
+   <p style="margin-top:24px">For more than ten years, Guider Group has been serving as a commercial and residential architecture firm in the Chicago, IL area. With a background as a restaurant architect, our company owner is well-qualified to design and build everything from small homes to large commercial projects.</p>
+   <p>We believe in hard work, and we strive for excellence in every build. You'll be thrilled with the results when you work with Guider Group.</p>
+   <div class="cta"><a class="btn ghost" href="#services">Learn more about our services</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="projects" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="reveal"><div class="kick">Projects</div><h2>From small homes to <span class="gold">large commercial projects</span></h2></div>
+  <div class="gal" id="gal"></div>
+  <p class="note">Concept illustrations for this mock-up — replace with photographs of completed Guider Group projects.</p>
+ </div>
+</section>
+
+<section class="band blog" id="blog">
+ <div class="wrap reveal">
+  <div><div class="kick">Blog</div><h2>Notes from the <span class="gold">drawing table</span></h2>
+  <p>Read articles and updates from the team on the Guider Group blog.</p></div>
+  <a class="btn ghost" href="https://guidergroupllc.com/">Visit the blog</a>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div class="reveal">
+   <div class="kick">Get in touch</div>
+   <h2>Ask about our architectural design services in <span class="gold">Chicago, IL</span></h2>
+   <p style="margin-top:22px;color:var(--mute)">To get your project started, call your local architect in Chicago, IL now. We look forward to working with you.</p>
+   <a class="phone gold" href="tel:7736790600">(773) 679-0600</a>
+   <p style="color:var(--mute)">Guider Group, LLC · Chicago, IL</p>
+  </div>
+  <form id="form" class="reveal" novalidate>
+   <div class="row2">
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+   </div>
+   <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+   <label>Project type<select id="f-type" name="type">
+    <option>Single-family home</option><option>Apartment complex / multifamily</option><option>Restaurant</option><option>Commercial</option><option>Not sure yet</option></select></label>
+   <label>Tell us about your project<textarea id="f-note" name="note"></textarea></label>
+   <button class="btn solid" type="submit">Request a consultation</button>
+   <p id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <img class="logo" src="assets/logo-banner.jpg" alt="Guider Group logo" width="1080" height="270">
+ <ul class="fnav">
+  <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#single-family">Single-Family Architect</a></li><li><a href="#multifamily">Multifamily Residential Architect</a></li><li><a href="#restaurant">Restaurant Architect</a></li><li><a href="#commercial">Commercial Architect</a></li><li><a href="#projects">Projects</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li><li><a href="tel:7736790600">(773) 679-0600</a></li>
+ </ul>
+ <p class="copy">© <span id="yr"></span> Guider Group, LLC · Residential &amp; commercial architect · Chicago, IL</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- isometric drawing kit ---------- */
+const C=Math.cos(Math.PI/6),S=.5;
+let SC=10,OX=200,OY=250;
+const P=(x,y,z)=>[(OX+(x-y)*C*SC).toFixed(1),(OY+(x+y)*S*SC-z*SC).toFixed(1)].join(',');
+const poly=(pts,fill,st='#d6b25e',sw=1.2)=>`<polygon points="${pts.map(p=>P(...p)).join(' ')}" fill="${fill}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+function box(x,y,w,d,h,z=0,tone=1){
+ return poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],`rgba(246,227,166,${.16*tone})`)+
+  poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],`rgba(214,178,94,${.10*tone})`)+
+  poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],`rgba(138,106,42,${.18*tone})`);
+}
+/* windows on the two visible faces */
+function winL(x,y,w,d,h,cols,rows,z=0,ww=.5,wh=.55){let s='';const cw=w/cols,rh=h/rows;
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const a=x+cw*i+cw*(1-ww)/2,b=z+rh*j+rh*(1-wh)/2;
+  s+=poly([[a,y+d,b],[a+cw*ww,y+d,b],[a+cw*ww,y+d,b+rh*wh],[a,y+d,b+rh*wh]],'rgba(246,227,166,.55)','#f6e3a6',.5)}return s}
+function winR(x,y,w,d,h,cols,rows,z=0,ww=.5,wh=.55){let s='';const cw=d/cols,rh=h/rows;
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const a=y+cw*i+cw*(1-ww)/2,b=z+rh*j+rh*(1-wh)/2;
+  s+=poly([[x+w,a,b],[x+w,a+cw*ww,b],[x+w,a+cw*ww,b+rh*wh],[x+w,a,b+rh*wh]],'rgba(214,178,94,.35)','#d6b25e',.5)}return s}
+function gable(x,y,w,d,h,r){
+ return poly([[x,y+d/2,h+r],[x+w,y+d/2,h+r],[x+w,y+d,h],[x,y+d,h]],'rgba(246,227,166,.22)')+
+  poly([[x+w,y,h],[x+w,y+d,h],[x+w,y+d/2,h+r]],'rgba(138,106,42,.3)');
+}
+const ground=(n=11)=>{let s='';for(let i=-n;i<=n;i+=2){s+=`<line x1="${P(i,-n,0).split(',')[0]}" y1="${P(i,-n,0).split(',')[1]}" x2="${P(i,n,0).split(',')[0]}" y2="${P(i,n,0).split(',')[1]}" stroke="rgba(214,178,94,.13)"/>`;
+ s+=`<line x1="${P(-n,i,0).split(',')[0]}" y1="${P(-n,i,0).split(',')[1]}" x2="${P(n,i,0).split(',')[0]}" y2="${P(n,i,0).split(',')[1]}" stroke="rgba(214,178,94,.13)"/>`}return s};
+const tree=(x,y)=>{const [a,b]=P(x,y,0).split(',');return `<line x1="${a}" y1="${b}" x2="${a}" y2="${b-14}" stroke="#8a6a2a"/><circle cx="${a}" cy="${b-22}" r="10" fill="rgba(214,178,94,.15)" stroke="#d6b25e" stroke-width="1"/>`};
+
+const art={
+ house(){SC=13;OX=170;OY=205;return ground(7)+box(-3,-2,7,5,4)+winL(-3,-2,7,5,4,3,1,0,.45,.6)+winR(-3,-2,7,5,4,2,1)+gable(-3,-2,7,5,4,3)+
+  box(4,-2,3,4,2.6,0,.8)+winR(4,-2,3,4,2.6,2,1)+tree(-6,3)+tree(6,4)},
+ multi(){SC=10;OX=185;OY=215;return ground(9)+box(-5,-3,6,6,14)+winL(-5,-3,6,6,14,3,6)+winR(-5,-3,6,6,14,3,6)+
+  box(2,-3,5,6,9)+winL(2,-3,5,6,9,2,4)+winR(2,-3,5,6,9,3,4)+box(-5,4,12,2,1.2,0,.6)+tree(-7,6)},
+ resto(){SC=12;OX=180;OY=200;return ground(8)+box(-5,-3,10,6,4.5)+
+  poly([[-5,3,3.4],[5,3,3.4],[5,5,2.4],[-5,5,2.4]],'rgba(214,178,94,.35)')+
+  winL(-5,-3,10,6,3.2,4,1,0,.7,.7)+winR(-5,-3,10,6,4.5,2,1)+box(-2,-1,4,.4,1.2,4.5,.9)+
+  box(-4,6,1.4,1.4,.9,0,.7)+box(-1,6,1.4,1.4,.9,0,.7)+box(2,6,1.4,1.4,.9,0,.7)+tree(7,0)},
+ comm(){SC=9;OX=190;OY=225;let s=ground(10)+box(-6,-4,12,8,3,0,.8)+winL(-6,-4,12,8,3,6,1,0,.8,.6)+box(-3,-2,6,5,20,3);
+  for(let i=1;i<6;i++){s+=poly([[-3+i,3,3],[-3+i,3,23]],'none','#f6e3a6',.4);}
+  for(let j=1;j<10;j++){s+=poly([[-3,3,3+j*2],[3,3,3+j*2],[3,-2,3+j*2]],'none','rgba(246,227,166,.5)',.5)}
+  return s+box(-1.5,-1,3,2.5,3,23,.9)}
+};
+const services=[
+ {id:'single-family',t:'Single-family home design services',k:'house',d:'Planning to build a single-family home? We design homes around how you live — from the first sketch to the finished build.'},
+ {id:'multifamily',t:'Apartment complex design services',k:'multi',d:'Hoping to invest in a multifamily dwelling? Our multifamily residential architects design apartment buildings that work for owners and residents.'},
+ {id:'restaurant',t:'Restaurant design services',k:'resto',d:'Designing your own restaurant? Our owner\'s background as a restaurant architect brings real kitchen-to-dining-room experience.'},
+ {id:'commercial',t:'Commercial design services',k:'comm',d:'Need the right building for your business? We design commercial spaces from small storefronts to large commercial projects.'}];
+const svg=(k,vb='0 0 380 310')=>`<svg viewBox="${vb}" aria-hidden="true">${art[k]()}</svg>`;
+document.getElementById('cards').innerHTML=services.map((s,i)=>`<a class="card reveal" id="${s.id}" href="#contact" style="transition-delay:${i*.08}s"><span class="num">0${i+1}</span>${svg(s.k)}<h3>${s.t}</h3><p>${s.d}</p><span class="more">Start your project →</span></a>`).join('');
+
+/* gallery of concept illustrations */
+const tiles=[['house','Single-family residence','Residential'],['comm','Commercial tower','Commercial'],['resto','Neighborhood restaurant','Hospitality'],['multi','Mid-rise apartments','Multifamily'],['house','Family home addition','Residential'],['resto','Corner café','Restaurant']];
+document.getElementById('gal').innerHTML=tiles.map((t,i)=>`<div class="tile t${i+1} reveal"><svg viewBox="0 0 380 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="380" height="310" fill="url(#bg${i})"/><defs><radialGradient id="bg${i}" cx="${50+((i*17)%30)}%" cy="30%"><stop offset="0" stop-color="#2a2215"/><stop offset="1" stop-color="#0c0a07"/></radialGradient></defs>${art[t[0]]()}</svg><span><small>${t[2]}</small>${t[1]}</span></div>`).join('');
+
+/* blueprint floor plan that draws itself */
+document.getElementById('plan').innerHTML=`<g fill="none" stroke="#d6b25e" stroke-width="2">
+ <rect x="30" y="40" width="340" height="300"/><line x1="30" y1="170" x2="210" y2="170"/><line x1="210" y1="40" x2="210" y2="260"/>
+ <line x1="210" y1="260" x2="370" y2="260"/><line x1="120" y1="170" x2="120" y2="340"/><path d="M210 210 a40 40 0 0 1 40 -40"/>
+ <path d="M120 300 a40 40 0 0 0 -40 40"/><rect x="250" y="70" width="90" height="50" stroke-width="1"/><circle cx="80" cy="100" r="30" stroke-width="1"/>
+ <polyline points="250,290 330,290 330,330" stroke-width="1"/></g>
+ <g stroke="#8a6a2a" stroke-width="1" fill="none"><line x1="30" y1="20" x2="370" y2="20"/><line x1="30" y1="14" x2="30" y2="26"/><line x1="370" y1="14" x2="370" y2="26"/>
+ <line x1="390" y1="40" x2="390" y2="340"/></g>
+ <g fill="#b9b0a0" font-family="Jost" font-size="12" stroke="none"><text x="60" y="230">Dining</text><text x="250" y="200">Kitchen</text><text x="140" y="300">Entry</text><text x="58" y="104">Lounge</text><text x="262" y="100">Office</text></g>`;
+document.querySelectorAll('#plan path,#plan line,#plan rect,#plan circle,#plan polyline').forEach(e=>{try{e.style.setProperty('--len',Math.ceil(e.getTotalLength()))}catch(_){} });
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.draw').forEach(d=>d.classList.add('on'));io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* 3D tilt */
+if(!RM&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transition='transform .08s';c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`});
+  c.addEventListener('pointerleave',()=>{c.style.transition='';c.style.transform=''});
+ });
+ const fr=document.querySelector('#frame .ph');
+ document.getElementById('frame').addEventListener('pointermove',e=>{const r=fr.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fr.style.transform=`rotateY(${x*16}deg) rotateX(${-y*10}deg)`});
+ document.getElementById('frame').addEventListener('pointerleave',()=>fr.style.transform='');
+}
+
+/* header + menu */
+const hdr=document.getElementById('hdr'),links=document.getElementById('links'),menu=document.getElementById('menu');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* form */
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg');
+ const n=document.getElementById('f-name').value.trim(),em=document.getElementById('f-email').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(em)){m.textContent='Please add your name and a valid email.';return}
+ m.textContent='Thanks, '+n+'. This mock-up doesn’t send messages yet — for now, call (773) 679-0600.';});
+
+/* ---------- 3D hero: a gold wireframe city block rising ---------- */
+const cv=document.getElementById('scene');
+if(window.THREE){
+ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a0907,38,95);
+ const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+ const city=new THREE.Group();scene.add(city);
+ scene.add(new THREE.AmbientLight(0xffe7b0,.35));
+ const sun=new THREE.DirectionalLight(0xffd98a,1.1);sun.position.set(20,40,15);scene.add(sun);
+ const pl=new THREE.PointLight(0xd6b25e,1.4,60);pl.position.set(-8,12,8);scene.add(pl);
+ const grid=new THREE.GridHelper(120,60,0x8a6a2a,0x2b2417);grid.material.transparent=true;grid.material.opacity=.55;city.add(grid);
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const blds=[];
+ const faceM=new THREE.MeshStandardMaterial({color:0x14110b,metalness:.6,roughness:.45,transparent:true,opacity:.82});
+ const lineM=new THREE.LineBasicMaterial({color:0xd6b25e,transparent:true,opacity:.9});
+ const winM=new THREE.LineBasicMaterial({color:0xf6e3a6,transparent:true,opacity:.28});
+ function addB(x,z,w,d,h,delay){
+  const g=new THREE.Group();g.position.set(x,0,z);
+  const geo=new THREE.BoxGeometry(w,h,d);geo.translate(0,h/2,0);
+  g.add(new THREE.Mesh(geo,faceM));g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),lineM));
+  const pts=[];for(let y=1.2;y<h;y+=1.2){pts.push(-w/2,y,d/2+.01,w/2,y,d/2+.01, w/2+.01,y,-d/2,w/2+.01,y,d/2, -w/2,y,-d/2-.01,w/2,y,-d/2-.01, -w/2-.01,y,-d/2,-w/2-.01,y,d/2)}
+  const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.add(new THREE.LineSegments(wg,winM));
+  g.scale.y=RM?1:.001;city.add(g);blds.push({g,delay});
+ }
+ addB(0,0,4,4,22,0);addB(0,0,2.4,2.4,27,.35);
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){if(!i&&!j)continue;if(rnd()<.28)continue;
+  const dist=Math.hypot(i,j),h=Math.max(1.5,(14-dist*2.2)*(.4+rnd()*.9));
+  addB(i*6+(rnd()-.5),j*6+(rnd()-.5),2.4+rnd()*2,2.4+rnd()*2,h,.15+dist*.12+rnd()*.2)}
+ /* floating gold dust */
+ const dp=[];for(let i=0;i<500;i++)dp.push((rnd()-.5)*90,rnd()*40,(rnd()-.5)*90);
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dp,3));
+ const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf6e3a6,size:.18,transparent:true,opacity:.6}));scene.add(dust);
+
+ let mx=0,my=0,tx=0,ty=0,vis=true,t0=performance.now();
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  if(w>900)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.clearViewOffset();};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(cv);
+ const ease=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),3);
+ function frame(now){
+  requestAnimationFrame(frame);if(!vis)return;
+  const t=(now-t0)/1000;
+  blds.forEach(b=>{if(!RM)b.g.scale.y=Math.max(.001,ease((t-b.delay)/1.6))});
+  tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+  const sp=Math.min(scrollY/innerHeight,1.2);
+  const a=(RM?0:t*.06)+sp*1.2+tx*.5;
+  cam.position.set(Math.sin(a)*46,26+ty*-6-sp*6,Math.cos(a)*46);
+  cam.lookAt(0,8,0);
+  if(!RM)dust.rotation.y=t*.02;
+  R.render(scene,cam);
+ }
+ requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
